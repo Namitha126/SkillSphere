@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* Ensure Tailwind knows to look for the .dark class on the <html> tag */
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html, body {
+    /* Light theme defaults */
+    @apply bg-slate-50 text-slate-900 transition-colors duration-200;
+  }
+  
+  html.dark, html.dark body {
+    /* Global dark theme overrides */
+    @apply bg-slate-950 text-white;
+  }
+}
